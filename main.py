@@ -1,32 +1,30 @@
+"""Ponto de entrada do Gerenciador de Tarefas.
+
+Uso: ``python main.py`` (adicione ``--debug`` para logs de depuração).
+"""
+
 import argparse
 import logging
+
 import gui
 
-def initialize():
-    # Configurações iniciais, como carregar preferências do usuário
-    print("Inicializando o ambiente...")
 
 def main():
-    # Configuração do logging
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
-    logging.info("Iniciando o Gerenciador de Tarefas")
-
-    # Argumentos de linha de comando
     parser = argparse.ArgumentParser(description="Gerenciador de Tarefas")
-    parser.add_argument("--debug", action="store_true", help="Executar em modo de depuração")
+    parser.add_argument("--debug", action="store_true",
+                        help="Executar em modo de depuração")
     args = parser.parse_args()
 
+    logging.basicConfig(
+        level=logging.DEBUG if args.debug else logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s",
+    )
+    logging.info("Iniciando o Gerenciador de Tarefas")
     if args.debug:
-        logging.info("Modo de depuração ativado")
+        logging.debug("Modo de depuração ativado")
 
-    # Inicialização do ambiente
-    initialize()
+    gui.run()
 
-    # Iniciar a GUI
-    try:
-        gui.root.mainloop()
-    except Exception as e:
-        logging.error(f"Ocorreu um erro: {e}")
 
 if __name__ == "__main__":
     main()
