@@ -53,11 +53,18 @@ python -m unittest discover -s tests -v
 ├── tasks.py           # Lógica de tarefas e persistência em JSON (testável)
 ├── tests/
 │   └── test_tasks.py  # Testes automatizados da lógica de tarefas
-├── tasks.json         # Arquivo local onde as tarefas são salvas
+├── docs/
+│   └── arquitetura.svg # Diagrama da arquitetura do aplicativo
 └── pyproject.toml     # Metadados do projeto
 ```
 
-A separação entre `tasks.py` (lógica) e `gui.py` (apresentação) permite testar as regras do aplicativo sem abrir a janela, e `main.py` é o único ponto de entrada.
+A separação entre `tasks.py` (lógica) e `gui.py` (apresentação) permite testar as regras do aplicativo sem abrir a janela, e `main.py` é o único ponto de entrada. O arquivo `tasks.json` é gerado localmente em tempo de execução e não é versionado.
+
+## Arquitetura
+
+![Diagrama da arquitetura do Sistema de Tarefas](docs/arquitetura.svg)
+
+*Diagrama da arquitetura (não é uma captura de tela): a interface Tkinter conversa com a lógica de tarefas, que persiste os dados em JSON local.*
 
 ## Persistência
 

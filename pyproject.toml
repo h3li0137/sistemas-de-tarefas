@@ -1,9 +1,7 @@
 [project]
-name = "python-template"
+name = "sistema-de-tarefas"
 version = "0.1.0"
-description = ""
-authors = ["Your Name <you@example.com>"]
+description = "Aplicativo desktop em Python com Tkinter para organizar tarefas do dia a dia, com persistência local em JSON."
+authors = [{ name = "Helio" }]
 requires-python = ">=3.11"
-dependencies = [
-    "pyttk>=0.3.2",
-]
+dependencies = []
